@@ -1,6 +1,10 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+let CSS_FILE = 'main.css';
+let JS_FILE = 'site.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -45,7 +49,7 @@ function layout({ title, description, relRoot, activeNav, pagePath, body }) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="${r}assets/main.css" />
+  <link rel="stylesheet" href="${r}assets/${CSS_FILE}" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -122,7 +126,7 @@ function layout({ title, description, relRoot, activeNav, pagePath, body }) {
       </div>
     </div>
   </footer>
-  <script src="${r}assets/site.js" defer></script>
+  <script src="${r}assets/${JS_FILE}" defer></script>
 </body>
 </html>`;
 }
@@ -921,9 +925,15 @@ async function main() {
   await fs.rm(DIST, { recursive: true, force: true });
   await fs.mkdir(path.join(DIST, 'assets'), { recursive: true });
 
-  // Copy stylesheets, JS, and verified real assets
-  await copyAsset(path.join(__dirname, 'src', 'styles', 'main.css'), 'main.css');
-  await copyAsset(path.join(__dirname, 'src', 'scripts', 'site.js'), 'site.js');
+  // Content-hash CSS and JS so browsers never load stale cached styles/scripts
+  const cssRaw = await fs.readFile(path.join(__dirname, 'src', 'styles', 'main.css'));
+  const jsRaw  = await fs.readFile(path.join(__dirname, 'src', 'scripts', 'site.js'));
+  const cssHash = crypto.createHash('sha256').update(cssRaw).digest('hex').slice(0, 8);
+  const jsHash  = crypto.createHash('sha256').update(jsRaw).digest('hex').slice(0, 8);
+  CSS_FILE = `main.${cssHash}.css`;
+  JS_FILE  = `site.${jsHash}.js`;
+  await fs.writeFile(path.join(DIST, 'assets', CSS_FILE), cssRaw);
+  await fs.writeFile(path.join(DIST, 'assets', JS_FILE), jsRaw);
   await copyAsset(path.join(REPO_ROOT, 'public', 'solly-logo.png'), 'solly-logo.png');
   await copyAsset(path.join(REPO_ROOT, 'public', 'mark.svg'), 'favicon.svg');
   await copyAsset(path.join(__dirname, 'src', 'assets', 'studio-desktop.png'), 'studio-desktop.png');
