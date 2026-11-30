@@ -70,13 +70,13 @@
     });
   }
 
-  // 3. Copy-to-clipboard for code blocks
+  // 3. Copy-to-clipboard for code blocks and inline CLI pills
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const pre = btn.closest('.code-block')?.querySelector('pre');
-      if (!pre) return;
+      const targetText = btn.dataset.copy || btn.closest('.code-block')?.querySelector('pre')?.innerText?.trim();
+      if (!targetText) return;
       try {
-        await navigator.clipboard.writeText(pre.innerText.trim());
+        await navigator.clipboard.writeText(targetText);
         const prev = btn.textContent;
         btn.textContent = 'Copied';
         setTimeout(() => { btn.textContent = prev; }, 1600);

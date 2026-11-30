@@ -44,7 +44,7 @@ function layout({ title, description, relRoot, activeNav, pagePath, body }) {
   <meta name="twitter:image" content="${esc(ogImg)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${r}assets/main.css" />
 </head>
 <body>
@@ -212,262 +212,255 @@ const ARCH_SVG = `<svg viewBox="0 0 980 350" role="img" aria-label="Solly system
 </svg>`;
 
 // ---------------------------------------------------------------------------
-// Page 1: Home Page
+// Page 1: B2B SaaS Home Page
 // ---------------------------------------------------------------------------
 function homePage() {
   const body = `
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Voice-First, Screen-Aware Software Coach</span>
-        <h1>Learn any software. One step at a time.</h1>
-        <p class="lead">Solly watches an explicitly shared screen, explains visible interface controls, speaks one grounded instruction in your language, and helps you recover when you click the wrong thing — without ever taking over your mouse or keyboard.</p>
+    <div class="container hero-split">
+      <div>
+        <span class="eyebrow">Software Enablement · Voice &amp; Screen Coaching</span>
+        <h1>Onboard users onto complex software. Without rebuilding your UI.</h1>
+        <p class="lead">Solly sits beside any web or desktop application, reads explicitly shared screen context, speaks one grounded instruction in 14 Indian languages, and catches wrong clicks before users drop off.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Watch the demo</a>
-          <a class="btn btn-secondary" href="#how-it-works">Explore how it works</a>
-          <a class="btn btn-secondary" href="./docs/docker/">Self-host with Docker</a>
+          <a class="btn btn-primary" href="#demo">Watch Launch Film</a>
+          <a class="btn btn-secondary" href="./docs/docker/">Deploy with Docker</a>
+          <a class="btn btn-secondary" href="./docs/api/">API Reference</a>
         </div>
-        <div class="hero-meta">
-          <span>One-command Docker · Zero required keys</span>
-          <span>14 Indian languages + Tanglish, Hinglish &amp; English</span>
-          <span>34/34 automated tests passing</span>
+        <div class="cli-pill">
+          <span class="prompt">$</span>
+          <span>docker compose up --build</span>
+          <button type="button" class="copy-btn" data-copy="docker compose up --build" aria-label="Copy Docker command" style="color:var(--ink-primary);border-color:var(--border-strong);">Copy</button>
         </div>
       </div>
-      <figure class="hero-frame" style="margin:0;">
-        <img src="./assets/studio-desktop.png" alt="Solly Screen Studio showing an interactive spreadsheet preview on the left with the Data menu highlighted and the Your coach panel on the right" width="1280" height="800" />
-        <figcaption class="frame-caption">
-          <span>Solly Screen Studio running locally on Node.js 22 (<code>http://localhost:3000</code>).</span>
-          <span>Screen sharing stays off until explicitly started by the user.</span>
-        </figcaption>
-      </figure>
+
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <span>localhost:3000 — Solly Screen Studio</span>
+          <span>Zero-Key Local</span>
+        </div>
+        <img src="./assets/studio-desktop.png" alt="Solly Screen Studio desktop workspace showing a shared spreadsheet preview with the Data tab highlighted and the Your coach panel on the right" width="1280" height="800" />
+      </div>
     </div>
   </section>
 
-  <section id="demo" class="section section-subtle">
+  <section class="spec-strip" aria-label="Verified technical specifications">
     <div class="container">
-      <span class="eyebrow">Product Demonstration</span>
-      <h2>See Solly coach a real workflow</h2>
-      <p class="lead">Watch the actual Solly application walk a first-time user through creating a Diwali poster in Practice mode — including wrong-click recovery, wording confirmation, and the live screen-sharing privacy notice.</p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="spec-val">Zero Required Keys</div>
+          <div class="spec-lbl">Single-container Node.js 22 + Tesseract OCR</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-val">14 Indian Languages</div>
+          <div class="spec-lbl">+ Tanglish, Hinglish, English &amp; Wispr Flow</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-val">35 / 35 Passing Tests</div>
+          <div class="spec-lbl">Session state machine, API &amp; coaching suite</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-val">Human-in-Control</div>
+          <div class="spec-lbl">Highlights controls · Never automates clicks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section section-dark">
+    <div class="container">
+      <span class="eyebrow">Product Film &amp; App Walkthrough</span>
+      <h2>See how Solly guides real software workflows</h2>
+      <p class="lead">Watch the 2-minute launch film (with live voice HUD, mistake interception, and sidechain-scored audio) or switch to the raw Practice workspace walkthrough.</p>
 
       <div class="demo-tabs" role="tablist" aria-label="Select video">
         <button type="button" class="demo-tab" role="tab" aria-selected="true"
-          data-src="./assets/Solly-Demo.mp4"
-          data-poster="./assets/demo-poster.jpg"
+          data-src="./assets/Solly-Launch-Explainer-Ultimate.mp4"
+          data-poster="./assets/launch-poster.jpg"
           data-chapters="true"
-          data-note="Real recording of the Solly web workspace (1m 35s, 1600×900, built-in captions).">
-          App Walkthrough (1:35)
+          data-note="Solly Launch Explainer (2m 00s, 1920×1080, motion HUD, captions &amp; studio BGM).">
+          Launch Film (2:00)
         </button>
         <button type="button" class="demo-tab" role="tab" aria-selected="false"
-          data-src="./assets/Solly-Product-Explainer.mp4"
-          data-poster="./assets/studio-desktop.png"
+          data-src="./assets/Solly-Demo.mp4"
+          data-poster="./assets/demo-poster.jpg"
           data-chapters="false"
-          data-note="Motion-graphics product explanation (1m 22s, 1920×1080, narrated overview).">
-          Product Overview (1:22)
+          data-note="Raw Practice workspace walkthrough (1m 35s, 1600×900, Diwali poster &amp; privacy notice).">
+          App Walkthrough (1:35)
         </button>
       </div>
 
       <div class="demo-layout">
         <div>
           <div class="video-shell">
-            <video id="solly-demo-video" controls preload="metadata" playsinline poster="./assets/demo-poster.jpg" src="./assets/Solly-Demo.mp4">
-              Your browser does not support embedded MP4 playback. You can <a href="./assets/Solly-Demo.mp4">download the demo video</a>.
+            <video id="solly-demo-video" controls preload="metadata" playsinline poster="./assets/launch-poster.jpg" src="./assets/Solly-Launch-Explainer-Ultimate.mp4">
+              Your browser does not support embedded MP4 playback. <a href="./assets/Solly-Launch-Explainer-Ultimate.mp4">Download the launch film</a>.
             </video>
           </div>
-          <p id="demo-video-note" style="font-size:0.88rem;color:var(--ink-muted);margin:0.65rem 0 0;">Real recording of the Solly web workspace (1m 35s, 1600×900, built-in captions).</p>
+          <p id="demo-video-note" style="font-size:0.84rem;color:var(--ink-inverse-muted);margin:0.65rem 0 0;">Solly Launch Explainer (2m 00s, 1920×1080, motion HUD, captions &amp; studio BGM).</p>
 
           <details class="transcript-box">
-            <summary>Read demo walkthrough transcript &amp; notes</summary>
-            <p><strong>0:00 — Starting Practice:</strong> The user opens Solly's Design practice workspace on a blank Diwali poster. Finding controls in an English-language editor is the first hurdle.</p>
-            <p><strong>0:24 — Wrong-click recovery:</strong> When the user clicks the wrong panel, Solly keeps the target highlighted and guides them back to the Text tool, then highlights <em>Add a heading</em>.</p>
-            <p><strong>0:52 — Confirming wording &amp; styling:</strong> Solly asks the user to confirm the heading and offer text (<em>"20% OFF"</em>), apply it to the poster, adjust size and colour, and align the text.</p>
-            <p><strong>1:16 — Live screen mode &amp; privacy:</strong> The walkthrough switches to Live screen mode and opens Workspace help, explaining explicit screen-sharing consent (<code>solly-screen-consent-v1</code>), pausing on sensitive screens, and how Practice stays available without any API keys.</p>
+            <summary>Read launch film transcript</summary>
+            <p><strong>0:00 — The Brief:</strong> One gig on Friday night — a teaser video and a Canva poster. The user knows what they want; unfamiliar English tools slow them down, so they share their screen and ask Solly.</p>
+            <p><strong>0:18 — Video Edit:</strong> Solly points to the audio waveform transient, guides the playhead to the first drum hit, and helps split the video track while leaving music untouched.</p>
+            <p><strong>0:59 — Canva Poster:</strong> Solly guides cropping the subject to create negative space, catches low-contrast letters lost in stage lights, and helps align the date and venue.</p>
+            <p><strong>1:41 — Finished Pair:</strong> Both outputs are completed by the user themselves — proving coaching transfers skill instead of taking over.</p>
           </details>
         </div>
 
         <div id="demo-chapters-wrap">
-          <h3 style="margin-bottom:0.75rem;">Demo Chapters</h3>
+          <h3 style="margin-bottom:0.75rem;font-family:var(--font-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-lime);">Film Chapters</h3>
           <div class="chapter-list" role="list">
             <button type="button" class="chapter-btn is-active" data-time="0">
               <span class="chapter-time">0:00</span>
               <span>
-                <span class="chapter-title">Opening the workspace</span>
-                <span class="chapter-desc">Starting a local key-free practice session on a Diwali sale poster.</span>
+                <span class="chapter-title">One Gig. Two Formats.</span>
+                <span class="chapter-desc">Sharing the screen and asking Solly by voice.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="24">
-              <span class="chapter-time">0:24</span>
+            <button type="button" class="chapter-btn" data-time="18">
+              <span class="chapter-time">0:18</span>
               <span>
-                <span class="chapter-title">Wrong click caught &amp; highlighted</span>
-                <span class="chapter-desc">Solly detects an off-track click and points back to Text and Add a heading.</span>
+                <span class="chapter-title">01 / Video Edit on the Beat</span>
+                <span class="chapter-desc">Reading the audio transient, aligning the playhead, and splitting cleanly.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="52">
-              <span class="chapter-time">0:52</span>
+            <button type="button" class="chapter-btn" data-time="59">
+              <span class="chapter-time">0:59</span>
               <span>
-                <span class="chapter-title">Offer confirmation &amp; layout</span>
-                <span class="chapter-desc">Confirming the offer text ("20% OFF"), applying it, and aligning on canvas.</span>
+                <span class="chapter-title">02 / Canva Poster &amp; Contrast Catch</span>
+                <span class="chapter-desc">Framing negative space, catching illegible text, and aligning typography.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="76">
-              <span class="chapter-time">1:16</span>
+            <button type="button" class="chapter-btn" data-time="101">
+              <span class="chapter-time">1:41</span>
               <span>
-                <span class="chapter-title">Live screen mode &amp; privacy notice</span>
-                <span class="chapter-desc">Switching to Live screen, consent notice, and key-free fallback explanation.</span>
+                <span class="chapter-title">The Finished Pair &amp; Stack</span>
+                <span class="chapter-desc">User stays in control, learns the moves, and runs locally with Docker.</span>
               </span>
             </button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how-it-works" class="section">
-    <div class="container">
-      <span class="eyebrow">Workflow</span>
-      <h2>How Solly works</h2>
-      <p class="lead">Solly sits beside your software in a desktop browser. You stay in full control of every click and keystroke.</p>
-      <ol class="steps-list">
-        <li class="step-item"><div class="step-num">STEP 01</div><h3>Start a session</h3><p>Open Solly at <code>localhost:3000</code> and choose Practice mode, Ask about software, or Live screen.</p></li>
-        <li class="step-item"><div class="step-num">STEP 02</div><h3>Choose your language</h3><p>Pick from 14 Indian languages, Tanglish, Hinglish, English, or Auto detection.</p></li>
-        <li class="step-item"><div class="step-num">STEP 03</div><h3>Share explicitly</h3><p>For Live screen, approve browser screen capture (<code>getDisplayMedia</code>) and verify the mirrored preview.</p></li>
-        <li class="step-item"><div class="step-num">STEP 04</div><h3>Ask by voice or text</h3><p>Dictate with Wispr Flow, use browser speech recognition, or type your goal directly.</p></li>
-        <li class="step-item"><div class="step-num">STEP 05</div><h3>Receive one step</h3><p>Solly inspects the visible frame and returns a concise instruction plus a highlight on the mirror.</p></li>
-        <li class="step-item"><div class="step-num">STEP 06</div><h3>Perform it yourself</h3><p>Click or type in your real software window. Solly never automates inputs behind your back.</p></li>
-        <li class="step-item"><div class="step-num">STEP 07</div><h3>Recover &amp; continue</h3><p>If you click the wrong control or freeze on a button, use Point-at-something or check the screen again.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="features" class="section section-subtle">
-    <div class="container">
-      <span class="eyebrow">Verified Capabilities</span>
-      <h2>What is built today — and what is planned</h2>
-      <p class="lead">Every capability below is classified directly against the source code in this repository.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th>Status</th>
-              <th>Implementation Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Live screen-aware coaching</strong></td>
-              <td><span class="badge badge-available">Available</span></td>
-              <td>Browser <code>getDisplayMedia</code> mirror with manual or changed-frame vision checks via Groq, OpenAI, Gemini, or local Ollama vision.</td>
-            </tr>
-            <tr>
-              <td><strong>Point at a control &amp; local OCR</strong></td>
-              <td><span class="badge badge-available">Available</span></td>
-              <td>Freeze preview, zoom with magnifier, nudge with arrow keys, ask Groq to explain, or run key-free Tesseract <code>Find a label</code> inside Docker.</td>
-            </tr>
-            <tr>
-              <td><strong>Voice-first input &amp; Wispr Flow</strong></td>
-              <td><span class="badge badge-available">Available</span></td>
-              <td>Auto-focused dictation input with burst auto-send (<code>dictation-adapter.js</code>), Web Speech API fallback, and editable transcripts.</td>
-            </tr>
-            <tr>
-              <td><strong>Multilingual coaching</strong></td>
-              <td><span class="badge badge-available">Available</span></td>
-              <td>14 Indian languages plus Tanglish, Hinglish, and English. Speech voice availability varies by browser and OS; typing is always available.</td>
-            </tr>
-            <tr>
-              <td><strong>Interactive Practice workshops</strong></td>
-              <td><span class="badge badge-available">Available</span></td>
-              <td>Zero-key Design (Canva-style Diwali poster with real PNG export), CRM lead form, and Video editor exercises with mistake catches.</td>
-            </tr>
-            <tr>
-              <td><strong>YouTube tutorial &amp; playbook RAG</strong></td>
-              <td><span class="badge badge-available">Available</span></td>
-              <td>Imports English, Tamil, or Hindi captions via <code>yt-dlp</code> (or pasted transcript) alongside 12 bundled software playbooks; caches up to 10 imports in browser <code>localStorage</code>.</td>
-            </tr>
-            <tr>
-              <td><strong>Desktop &amp; browser companions</strong></td>
-              <td><span class="badge badge-partial">Partially available</span></td>
-              <td>Early prototypes exist in <code>apps/desktop/</code> (Electron security baseline) and <code>apps/extension/</code> (MV3 highlight script); not yet packaged for end users.</td>
-            </tr>
-            <tr>
-              <td><strong>Pre-send sensitive-field masking</strong></td>
-              <td><span class="badge badge-partial">Partially available</span></td>
-              <td>Live sessions auto-pause when a provider flags <code>sensitive</code>, and users can pause before private screens. Local pre-send redaction is planned.</td>
-            </tr>
-            <tr>
-              <td><strong>Accounts &amp; cloud learning history</strong></td>
-              <td><span class="badge badge-planned">Planned</span></td>
-              <td>No server database or user accounts exist yet. Sessions are ephemeral in server memory.</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
 
   <section id="use-cases" class="section">
     <div class="container">
-      <span class="eyebrow">Use Cases</span>
-      <h2>Built for software teams and people learning new tools</h2>
-      <p class="lead">Solly is designed for two audiences: businesses that sell software as a product, and everyday people navigating unfamiliar interfaces.</p>
-      <div class="grid-3">
-        <div class="panel">
-          <h3>Design &amp; creator tools</h3>
-          <p>A shop owner or student opening Canva or a video editor for the first time can ask for steps in Tamil or Hindi, locate Text or Blade tools, and avoid paid upsell pop-ups.</p>
+      <span class="eyebrow">Who Uses Solly</span>
+      <h2>Designed for software product teams and everyday learners</h2>
+      <p class="lead">Works alongside third-party software immediately — no vendor SDK integration required.</p>
+      <div class="b2b-split">
+        <div class="b2b-col">
+          <span class="eyebrow" style="margin-bottom:0.45rem;">B2B Software Teams</span>
+          <h3>Businesses selling software as a product</h3>
+          <p style="color:var(--ink-muted);margin:0;">Help first-time and non-English users complete their first workflow instead of abandoning after signup.</p>
+          <ul>
+            <li>Onboard regional-language SMBs onto CRMs, billing tools, and dashboards without rewriting UI copy.</li>
+            <li>Reduce repetitive "where is this button?" tickets with step-by-step screen-aware guidance.</li>
+            <li>Ground answers in your real tutorial transcripts via YouTube caption and playbook retrieval.</li>
+          </ul>
         </div>
-        <div class="panel">
-          <h3>CRM &amp; business dashboards</h3>
-          <p>New sales or operations hires navigating Salesforce, Zoho CRM, or spreadsheets get step-by-step guidance and catch wrong-field entries (such as typing a phone number in an email box).</p>
-        </div>
-        <div class="panel">
-          <h3>Software product onboarding</h3>
-          <p>Businesses selling software as a product can use Solly alongside existing screens to help non-English and first-time users complete core workflows with fewer repetitive support tickets.</p>
+        <div class="b2b-col">
+          <span class="eyebrow" style="margin-bottom:0.45rem;">Self-Serve Users</span>
+          <h3>People learning new software tools</h3>
+          <p style="color:var(--ink-muted);margin:0;">Speak naturally in Tamil, Hindi, Tanglish, Hinglish, or English while keeping hands on the mouse.</p>
+          <ul>
+            <li>Shop owners and creators making Canva posters or cutting video timelines without pausing English tutorials.</li>
+            <li>Frontline staff logging leads in Salesforce or Zoho CRM with real-time wrong-field catches.</li>
+            <li>Point-at-something magnifier and key-free local OCR (<code>Find a label</code>) for unfamiliar menus.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="architecture" class="section section-subtle">
+  <section id="how-it-works" class="section section-muted">
     <div class="container">
-      <span class="eyebrow">Architecture</span>
-      <h2>Zero-dependency Node.js server with optional BYOK AI</h2>
-      <p class="lead">Each user runs a lightweight local container. Practice mode and local label search work without external API keys; live vision connects only to the provider you configure.</p>
-      <div class="diagram-box">
-        ${ARCH_SVG}
+      <span class="eyebrow">Execution Loop</span>
+      <h2>How a coaching session runs</h2>
+      <p class="lead">Explicit screen sharing, deterministic session state transitions, and one grounded instruction at a time.</p>
+      <ol class="steps-list">
+        <li class="step-item"><div class="step-num">01 / CONSENT</div><h3>Start session</h3><p>Create a session via <code>POST /api/v1/sessions</code> with explicit <code>consent_version</code> and browser capture approval.</p></li>
+        <li class="step-item"><div class="step-num">02 / VOICE INPUT</div><h3>Speak or dictate</h3><p>Use Wispr Flow burst dictation, Web Speech API across 14 Indian locales, or editable text input.</p></li>
+        <li class="step-item"><div class="step-num">03 / GROUNDING</div><h3>Highlight control</h3><p>Vision or local Tesseract OCR locates the visible target and draws a highlight on the mirrored preview.</p></li>
+        <li class="step-item"><div class="step-num">04 / RECOVERY</div><h3>Catch mistakes</h3><p>User performs the click themselves. Off-track clicks or wrong fields trigger immediate recovery prompts.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="architecture" class="section">
+    <div class="container">
+      <span class="eyebrow">Developer Architecture</span>
+      <h2>Local-first Node.js 22 runtime with BYOK AI routing</h2>
+      <p class="lead">Zero external runtime dependencies in <code>server.mjs</code>. Practice workshops and local OCR run completely offline inside Docker.</p>
+      <div class="arch-split">
+        <div class="diagram-box">${ARCH_SVG}</div>
+        <div>
+          ${codeBlock('GET /api/v1/status', `curl -s http://127.0.0.1:3000/api/v1/status\n\n{\n  "visionConfigured": false,\n  "coachConfigured": false,\n  "localLabels": true,\n  "groqConfigured": false\n}`)}
+          ${codeBlock('POST /api/v1/sessions', `curl -X POST http://127.0.0.1:3000/api/v1/sessions \\\n  -H "Content-Type: application/json" \\\n  -d '{"mode":"live","locale":"ta-IN","consent_version":"v1"}'`)}
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.5rem;">
+            <a class="btn btn-dark btn-sm" href="./docs/architecture/">Architecture Docs</a>
+            <a class="btn btn-secondary btn-sm" href="./docs/api/">Full REST API</a>
+            <a class="btn btn-secondary btn-sm" href="./docs/docker/">Docker Guide</a>
+          </div>
+        </div>
       </div>
-      <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.85rem;">
-        <a class="btn btn-primary" href="./docs/architecture/">Read architecture docs</a>
-        <a class="btn btn-secondary" href="./docs/api/">Inspect REST API</a>
-        <a class="btn btn-secondary" href="./docs/docker/">Docker self-hosting guide</a>
+    </div>
+  </section>
+
+  <section id="features" class="section section-muted">
+    <div class="container">
+      <span class="eyebrow">Capability Matrix</span>
+      <h2>Verified implementation status</h2>
+      <p class="lead">Every capability is audited against the repository — planned items are explicitly labelled.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Capability</th><th>Status</th><th>Verified Codebase Implementation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Live screen-aware coaching</strong></td><td><span class="badge badge-available">Available</span></td><td><code>getDisplayMedia</code> mirror with manual or changed-frame vision checks via Groq, OpenAI, Gemini, or local Ollama.</td></tr>
+            <tr><td><strong>Point-at-control &amp; local OCR</strong></td><td><span class="badge badge-available">Available</span></td><td>Freeze frame, magnifier, arrow-key nudge, and key-free Docker Tesseract <code>Find a label</code> (<code>src/engine/screen-labels.mjs</code>).</td></tr>
+            <tr><td><strong>Wispr Flow &amp; multilingual voice</strong></td><td><span class="badge badge-available">Available</span></td><td>Auto-focused burst dictation (<code>public/input/dictation-adapter.js</code>) + Web Speech fallback across 14 Indian languages.</td></tr>
+            <tr><td><strong>Key-free Practice workshops</strong></td><td><span class="badge badge-available">Available</span></td><td>Design/Canva poster (real PNG export), CRM lead form, and Video editor with live mistake catching.</td></tr>
+            <tr><td><strong>YouTube caption &amp; playbook RAG</strong></td><td><span class="badge badge-available">Available</span></td><td><code>yt-dlp</code> caption extraction (<code>src/engine/video-captions.mjs</code>) + 12 bundled playbooks; caches 10 recent imports in browser storage.</td></tr>
+            <tr><td><strong>Desktop &amp; browser companions</strong></td><td><span class="badge badge-partial">Partially available</span></td><td>Prototypes in <code>apps/desktop/</code> (Electron) and <code>apps/extension/</code> (Chrome MV3); not yet packaged as end-user installers.</td></tr>
+            <tr><td><strong>Pre-send sensitive-field masking</strong></td><td><span class="badge badge-partial">Partially available</span></td><td>Auto-pauses when provider flags <code>sensitive</code>; local pre-send pixel redaction before cloud calls is planned.</td></tr>
+            <tr><td><strong>Accounts &amp; cloud analytics</strong></td><td><span class="badge badge-planned">Planned</span></td><td>No server database or user accounts yet; sessions live in memory and clear on container stop.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <section id="privacy-summary" class="section section-dark">
     <div class="container">
-      <span class="eyebrow">Privacy &amp; Control</span>
-      <h2>Honest about what leaves your machine</h2>
-      <p class="lead">We avoid claims like "100% private". Instead, we document the exact capture lifecycle implemented in code.</p>
+      <span class="eyebrow">Security &amp; Privacy Boundaries</span>
+      <h2>Transparent about every frame and key</h2>
+      <p class="lead">No "100% private" marketing claims — only verifiable runtime guarantees.</p>
       <div class="grid-3">
         <div class="panel">
-          <h3>Explicit consent</h3>
-          <p>Live sessions require a recorded consent version and browser screen-share approval. A visible status indicator remains active until you stop.</p>
+          <h3>Explicit capture lifecycle</h3>
+          <p>Live capture requires recorded consent and browser approval, shows a persistent status indicator, and releases streams immediately on Stop.</p>
         </div>
         <div class="panel">
-          <h3>Zero disk persistence</h3>
-          <p>Screenshots and voice audio are never written to disk by the Solly server. Active sessions live only in server memory.</p>
+          <h3>Stateless local server</h3>
+          <p>Screenshots and audio are never saved to disk. Owner <code>.env</code> keys are restricted to localhost requests; OpenAI calls set <code>store: false</code>.</p>
         </div>
         <div class="panel">
           <h3>Clear cloud boundaries</h3>
-          <p>When you run a cloud vision check, the shared frame and goal go to your configured provider (Groq, OpenAI, or Gemini). Local OCR and Practice never send frames off-device.</p>
+          <p>Cloud vision sends shared frames to your chosen provider. Use Practice mode or local Docker Tesseract OCR for zero cloud transmission.</p>
         </div>
       </div>
-      <p style="margin-top:1.5rem;"><a href="./privacy/" style="color:#7cc9ba;font-weight:600;">Read the full Privacy &amp; Security documentation →</a></p>
+      <p style="margin-top:1.5rem;"><a href="./privacy/" style="color:var(--accent-lime);font-weight:600;">Read full Privacy &amp; Security documentation →</a></p>
     </div>
   </section>`;
 
   return layout({
-    title: 'Solly — Learn any software. One step at a time.',
-    description: 'Solly is an AI-powered, multilingual, voice-first, screen-aware software coach that teaches real software one step at a time while keeping you in control.',
+    title: 'Solly — Voice-First, Screen-Aware Software Enablement',
+    description: 'Onboard users onto complex software without rebuilding your UI. Solly guides real workflows one step at a time across 14 Indian languages.',
     relRoot: './',
     activeNav: 'home',
     pagePath: '/',
@@ -921,8 +914,9 @@ async function main() {
   await copyAsset(path.join(REPO_ROOT, 'public', 'mark.svg'), 'favicon.svg');
   await copyAsset(path.join(__dirname, 'src', 'assets', 'studio-desktop.png'), 'studio-desktop.png');
   await copyAsset(path.join(__dirname, 'src', 'assets', 'demo-poster.jpg'), 'demo-poster.jpg');
+  await copyAsset(path.join(__dirname, 'src', 'assets', 'launch-poster.jpg'), 'launch-poster.jpg');
   await copyAsset(path.join(REPO_ROOT, 'submission', 'Solly-Demo.mp4'), 'Solly-Demo.mp4');
-  await copyAsset(path.join(REPO_ROOT, 'submission', 'Solly-Product-Explainer.mp4'), 'Solly-Product-Explainer.mp4');
+  await copyAsset(path.join(REPO_ROOT, 'submission', 'Launch', 'Solly-Launch-Explainer-Ultimate.mp4'), 'Solly-Launch-Explainer-Ultimate.mp4');
 
   // Generate all pages
   const pages = [
