@@ -63,6 +63,8 @@ export function mountLive(container, { onAction = () => { }, onMessage = () => {
   let stream = null, closed = false, starting = false, configured = false, auto = false, privacyPaused = false, sessionId = null;
   let activeCheck = null, timer, tickTimer, staleTimer, step = 'text', expected = '', baseline = '', generation = 0;
   let lastFingerprint = '', observation = '', emitted = false, currentLang = 'en', recentSteps = [], lastUserMsg = '';
+  // Reference-plan custom steps (set via setReferencePlan)
+  let refSteps = [], refIdx = 0;
   function status(s) { if (state.textContent !== s) { state.textContent = s; onStatus(s); } }
   function key() { return keyInput.value.trim() || String(getExternalKey() || '').trim(); }
   function hasKey() { return engine.value!=='groq' || configured || Boolean(key()); }
@@ -173,6 +175,14 @@ export function mountLive(container, { onAction = () => { }, onMessage = () => {
         tickTimer = setTimeout(() => { tick.hidden = true; }, 1100);
         status('Step confirmed on screen');
         onAction(step, expected);
+        // Reference plan: auto-advance to next custom step
+        if (refSteps.length > 0 && refIdx < refSteps.length - 1) {
+          refIdx++;
+          const next = refSteps[refIdx];
+          step = 'custom'; expected = next.instruction; baseline = ''; emitted = false; lastFingerprint = '';
+          onMessage(next.instruction, 'customGuide');
+          onAction('ref-step-advance', String(refIdx));
+        }
       }
       return;
     }
@@ -378,5 +388,14 @@ export function mountLive(container, { onAction = () => { }, onMessage = () => {
     window.removeEventListener('pagehide', destroy);
   }
   window.addEventListener('pagehide', destroy, { once: true });
-  return { start, followUp, engine:()=>engine.value, setStep, setLanguage, setSessionId, checkNow, hasKey, refresh, destroy };
+  function setReferencePlan(plan) {
+    refSteps = Array.isArray(plan?.steps) && plan.steps.length > 0 ? plan.steps : [];
+    refIdx = 0;
+    if (refSteps.length > 0) {
+      step = 'custom';
+      expected = refSteps[0].instruction;
+      baseline = ''; lastFingerprint = ''; emitted = false;
+    }
+  }
+  return { start, followUp, engine:()=>engine.value, setStep, setReferencePlan, setLanguage, setSessionId, checkNow, hasKey, refresh, destroy };
 }

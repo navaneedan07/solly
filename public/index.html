@@ -56,6 +56,27 @@
       <button type="button" class="wf-tab" data-wf="any" aria-pressed="false">Any Software · Live</button>
       <button type="button" class="wf-tab wf-creative" id="creative-toggle" aria-pressed="false" title="Unlock all tools freely without predefined steps">✦ Creative Freeform: OFF</button>
     </div>
+    <!-- Reference image panel (Design + Any Software workflows) -->
+    <div class="ref-panel" id="ref-panel" hidden>
+      <details class="ref-details" id="ref-details">
+        <summary class="ref-summary"><span class="ref-icon">🖼</span> Reference image <span class="ref-badge" id="ref-badge" hidden>· plan ready</span></summary>
+        <div class="ref-body">
+          <div class="ref-drop" id="ref-drop" role="button" tabindex="0" aria-label="Upload reference image">
+            <input type="file" id="ref-file" accept="image/jpeg,image/png,image/webp" aria-label="Upload reference image">
+            <span class="ref-drop-label" id="ref-drop-label">Drop an image here or <u>click to upload</u></span>
+            <img class="ref-thumb" id="ref-thumb" hidden alt="Reference image preview">
+          </div>
+          <div class="ref-twist-row" id="ref-twist-row" hidden>
+            <input class="ref-twist" id="ref-twist" type="text" maxlength="280"
+              placeholder="…but make it a birthday card with flowers">
+            <button type="button" class="ref-btn" id="ref-analyze">Analyse →</button>
+          </div>
+          <div class="ref-status" id="ref-status" role="status" aria-live="polite"></div>
+          <ol class="ref-steps" id="ref-steps" hidden></ol>
+          <button type="button" class="ref-clear" id="ref-clear" hidden>✕ Remove reference</button>
+        </div>
+      </details>
+    </div>
     <div class="workgrid">
       <section class="board card" aria-labelledby="board-title">
         <div class="cardhead"><div class="headingwrap"><span class="iconbox" data-icon="layout"></span><h2 id="board-title">Practice canvas</h2></div>
@@ -118,5 +139,6 @@
     <p><strong>Live screen</strong> mirrors any app tab or window you share. Keep your software and Solly side by side, state any goal, and follow the highlight in Solly’s mirror. Choose Groq vision for open-ended goals or Find a label for local English text matching.</p>
     <p><strong>Privacy:</strong> Solly only watches during an active session, pauses when sensitive content is recognized, never clicks or types for you, and stores no screenshots or audio.</p>
   </dialog>
+  <script type="module" src="/reference.js"></script>
   <script type="module" src="/app.js"></script>
 </body></html>
