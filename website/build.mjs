@@ -35,7 +35,8 @@ function layout({ title, description, relRoot, activeNav, pagePath, body }) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${esc(canonical)}" />
-  <link rel="icon" type="image/svg+xml" href="${r}assets/favicon.svg" />
+  <link rel="icon" type="image/png" href="${r}assets/solly-logo.png" />
+  <link rel="shortcut icon" type="image/png" href="${r}assets/solly-logo.png" />
   <link rel="apple-touch-icon" href="${r}assets/solly-logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${esc(title)}" />
