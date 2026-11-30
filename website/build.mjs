@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(__dirname, 'dist');
-const SITE_URL = (process.env.SITE_URL || 'https://navaneedan07.github.io/solly').replace(/\/$/, '');
+const VERCEL_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const SITE_URL = (process.env.SITE_URL || (VERCEL_HOST ? `https://${VERCEL_HOST}` : 'https://navaneedan07.github.io/solly')).replace(/\/$/, '');
 const REPO_URL = 'https://github.com/navaneedan07/solly';
 
 const esc = (s) =>
