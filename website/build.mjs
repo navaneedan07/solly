@@ -212,35 +212,50 @@ const ARCH_SVG = `<svg viewBox="0 0 980 350" role="img" aria-label="Solly system
 </svg>`;
 
 // ---------------------------------------------------------------------------
-// Page 1: B2B SaaS Home Page
+// Page 1: Linear/Vercel-Grade Dark B2B SaaS Home Page
 // ---------------------------------------------------------------------------
 function homePage() {
   const body = `
   <section class="hero">
     <div class="container hero-split">
       <div>
-        <span class="eyebrow">Software Enablement · Voice &amp; Screen Coaching</span>
+        <span class="eyebrow">B2B Software Enablement · Voice &amp; Screen Coaching</span>
         <h1>Onboard users onto complex software. Without rebuilding your UI.</h1>
-        <p class="lead">Solly sits beside any web or desktop application, reads explicitly shared screen context, speaks one grounded instruction in 14 Indian languages, and catches wrong clicks before users drop off.</p>
+        <p class="lead">Solly watches an explicitly shared screen, listens via Wispr Flow in 14 Indian languages, speaks one grounded instruction at a time, and catches wrong clicks before users drop off.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Watch Launch Film</a>
+          <a class="btn btn-primary" href="#demo">Watch Voice + Wispr Flow Film</a>
           <a class="btn btn-secondary" href="./docs/docker/">Deploy with Docker</a>
-          <a class="btn btn-secondary" href="./docs/api/">API Reference</a>
         </div>
         <div class="cli-pill">
           <span class="prompt">$</span>
           <span>docker compose up --build</span>
-          <button type="button" class="copy-btn" data-copy="docker compose up --build" aria-label="Copy Docker command" style="color:var(--ink-primary);border-color:var(--border-strong);">Copy</button>
+          <button type="button" class="copy-btn" data-copy="docker compose up --build" aria-label="Copy Docker command">Copy</button>
         </div>
       </div>
 
-      <div class="browser-frame">
-        <div class="browser-bar">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <span>localhost:3000 — Solly Screen Studio</span>
-          <span>Zero-Key Local</span>
+      <div class="sim-shell" aria-label="Interactive Solly coaching simulator">
+        <div class="sim-topbar">
+          <span>INTERACTIVE PREVIEW · CLICK ANY CONTROL</span>
+          <div class="sim-tabs" role="tablist" aria-label="Choose workflow">
+            <button type="button" class="sim-tab" role="tab" aria-selected="true" data-sim="canva">Canva</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="crm">CRM</button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="video">DaVinci</button>
+          </div>
         </div>
-        <img src="./assets/studio-desktop.png" alt="Solly Screen Studio desktop workspace showing a shared spreadsheet preview with the Data tab highlighted and the Your coach panel on the right" width="1280" height="800" />
+        <div class="sim-body">
+          <div class="sim-app">
+            <div class="sim-app-label" id="sim-app-label">Canva · Diwali Poster</div>
+            <div id="sim-controls"></div>
+          </div>
+          <div class="sim-coach">
+            <div class="sim-wf">
+              <span class="sim-wf-tag">WISPR FLOW · VOICE INPUT</span>
+              <span id="sim-voice"></span>
+            </div>
+            <div class="sim-reply" id="sim-reply"></div>
+            <div class="sim-hint">Try clicking a non-highlighted button to test live mistake recovery.</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -268,25 +283,32 @@ function homePage() {
     </div>
   </section>
 
-  <section id="demo" class="section section-dark">
+  <section id="demo" class="section section-alt">
     <div class="container">
-      <span class="eyebrow">Product Film &amp; App Walkthrough</span>
-      <h2>See how Solly guides real software workflows</h2>
-      <p class="lead">Watch the 2-minute launch film (with live voice HUD, mistake interception, and sidechain-scored audio) or switch to the raw Practice workspace walkthrough.</p>
+      <span class="eyebrow">Product Films &amp; Live Demo</span>
+      <h2>Hear Solly coach live with Wispr Flow</h2>
+      <p class="lead">Watch the two-voice Wispr Flow + Solly 3D motion explainer, the 2-minute After Hours launch film, or the raw Practice workspace walkthrough.</p>
 
       <div class="demo-tabs" role="tablist" aria-label="Select video">
         <button type="button" class="demo-tab" role="tab" aria-selected="true"
+          data-src="./assets/Solly-WisprFlow-Explainer.mp4"
+          data-poster="./assets/wispr-poster.jpg"
+          data-chapters="true"
+          data-note="3D motion-graphics product explainer (1m 11s, 1920×1080): User dictating with Wispr Flow + Solly speaking back live + sidechain BGM.">
+          Wispr Flow + Solly (1:11)
+        </button>
+        <button type="button" class="demo-tab" role="tab" aria-selected="false"
           data-src="./assets/Solly-Launch-Explainer-Ultimate.mp4"
           data-poster="./assets/launch-poster.jpg"
-          data-chapters="true"
-          data-note="Solly Launch Explainer (2m 00s, 1920×1080, motion HUD, captions &amp; studio BGM).">
+          data-chapters="false"
+          data-note="After Hours Launch Film (2m 00s, 1920×1080): Video edit &amp; Canva poster coaching with HUD overlays and studio BGM.">
           Launch Film (2:00)
         </button>
         <button type="button" class="demo-tab" role="tab" aria-selected="false"
           data-src="./assets/Solly-Demo.mp4"
           data-poster="./assets/demo-poster.jpg"
           data-chapters="false"
-          data-note="Raw Practice workspace walkthrough (1m 35s, 1600×900, Diwali poster &amp; privacy notice).">
+          data-note="Raw Practice workspace walkthrough (1m 35s, 1600×900): Real Diwali poster exercise &amp; privacy notice.">
           App Walkthrough (1:35)
         </button>
       </div>
@@ -294,50 +316,42 @@ function homePage() {
       <div class="demo-layout">
         <div>
           <div class="video-shell">
-            <video id="solly-demo-video" controls preload="metadata" playsinline poster="./assets/launch-poster.jpg" src="./assets/Solly-Launch-Explainer-Ultimate.mp4">
-              Your browser does not support embedded MP4 playback. <a href="./assets/Solly-Launch-Explainer-Ultimate.mp4">Download the launch film</a>.
+            <video id="solly-demo-video" controls preload="metadata" playsinline poster="./assets/wispr-poster.jpg" src="./assets/Solly-WisprFlow-Explainer.mp4">
+              Your browser does not support embedded MP4 playback. <a href="./assets/Solly-WisprFlow-Explainer.mp4">Download the explainer video</a>.
             </video>
           </div>
-          <p id="demo-video-note" style="font-size:0.84rem;color:var(--ink-inverse-muted);margin:0.65rem 0 0;">Solly Launch Explainer (2m 00s, 1920×1080, motion HUD, captions &amp; studio BGM).</p>
-
-          <details class="transcript-box">
-            <summary>Read launch film transcript</summary>
-            <p><strong>0:00 — The Brief:</strong> One gig on Friday night — a teaser video and a Canva poster. The user knows what they want; unfamiliar English tools slow them down, so they share their screen and ask Solly.</p>
-            <p><strong>0:18 — Video Edit:</strong> Solly points to the audio waveform transient, guides the playhead to the first drum hit, and helps split the video track while leaving music untouched.</p>
-            <p><strong>0:59 — Canva Poster:</strong> Solly guides cropping the subject to create negative space, catches low-contrast letters lost in stage lights, and helps align the date and venue.</p>
-            <p><strong>1:41 — Finished Pair:</strong> Both outputs are completed by the user themselves — proving coaching transfers skill instead of taking over.</p>
-          </details>
+          <p id="demo-video-note" style="font-size:0.84rem;color:var(--ink-muted);margin:0.65rem 0 0;">3D motion-graphics product explainer (1m 11s, 1920×1080): User dictating with Wispr Flow + Solly speaking back live + sidechain BGM.</p>
         </div>
 
         <div id="demo-chapters-wrap">
-          <h3 style="margin-bottom:0.75rem;font-family:var(--font-mono);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-lime);">Film Chapters</h3>
+          <h3 style="margin-bottom:0.75rem;font-family:var(--font-mono);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--lime);">Dialogue Beats</h3>
           <div class="chapter-list" role="list">
             <button type="button" class="chapter-btn is-active" data-time="0">
               <span class="chapter-time">0:00</span>
               <span>
-                <span class="chapter-title">One Gig. Two Formats.</span>
-                <span class="chapter-desc">Sharing the screen and asking Solly by voice.</span>
+                <span class="chapter-title">Meet Solly</span>
+                <span class="chapter-desc">Voice-first, screen-aware software coaching without English barriers.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="18">
-              <span class="chapter-time">0:18</span>
+            <button type="button" class="chapter-btn" data-time="8">
+              <span class="chapter-time">0:08</span>
               <span>
-                <span class="chapter-title">01 / Video Edit on the Beat</span>
-                <span class="chapter-desc">Reading the audio transient, aligning the playhead, and splitting cleanly.</span>
+                <span class="chapter-title">User Speaks via Wispr Flow</span>
+                <span class="chapter-desc">Live dictation bar streams the user’s Canva Diwali poster goal.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="59">
-              <span class="chapter-time">0:59</span>
+            <button type="button" class="chapter-btn" data-time="15">
+              <span class="chapter-time">0:15</span>
               <span>
-                <span class="chapter-title">02 / Canva Poster &amp; Contrast Catch</span>
-                <span class="chapter-desc">Framing negative space, catching illegible text, and aligning typography.</span>
+                <span class="chapter-title">Solly Speaks Back &amp; Catches Mistake</span>
+                <span class="chapter-desc">Highlights Text, catches accidental Elements click, and guides back.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="101">
-              <span class="chapter-time">1:41</span>
+            <button type="button" class="chapter-btn" data-time="31">
+              <span class="chapter-time">0:31</span>
               <span>
-                <span class="chapter-title">The Finished Pair &amp; Stack</span>
-                <span class="chapter-desc">User stays in control, learns the moves, and runs locally with Docker.</span>
+                <span class="chapter-title">Read-Back Confirmation &amp; B2B Scale</span>
+                <span class="chapter-desc">Confirms spoken offer text, exports PNG, and scales across 14 languages.</span>
               </span>
             </button>
           </div>
@@ -348,69 +362,69 @@ function homePage() {
 
   <section id="use-cases" class="section">
     <div class="container">
-      <span class="eyebrow">Who Uses Solly</span>
-      <h2>Designed for software product teams and everyday learners</h2>
-      <p class="lead">Works alongside third-party software immediately — no vendor SDK integration required.</p>
-      <div class="b2b-split">
-        <div class="b2b-col">
-          <span class="eyebrow" style="margin-bottom:0.45rem;">B2B Software Teams</span>
-          <h3>Businesses selling software as a product</h3>
-          <p style="color:var(--ink-muted);margin:0;">Help first-time and non-English users complete their first workflow instead of abandoning after signup.</p>
-          <ul>
-            <li>Onboard regional-language SMBs onto CRMs, billing tools, and dashboards without rewriting UI copy.</li>
-            <li>Reduce repetitive "where is this button?" tickets with step-by-step screen-aware guidance.</li>
-            <li>Ground answers in your real tutorial transcripts via YouTube caption and playbook retrieval.</li>
-          </ul>
-        </div>
-        <div class="b2b-col">
-          <span class="eyebrow" style="margin-bottom:0.45rem;">Self-Serve Users</span>
-          <h3>People learning new software tools</h3>
-          <p style="color:var(--ink-muted);margin:0;">Speak naturally in Tamil, Hindi, Tanglish, Hinglish, or English while keeping hands on the mouse.</p>
-          <ul>
-            <li>Shop owners and creators making Canva posters or cutting video timelines without pausing English tutorials.</li>
-            <li>Frontline staff logging leads in Salesforce or Zoho CRM with real-time wrong-field catches.</li>
-            <li>Point-at-something magnifier and key-free local OCR (<code>Find a label</code>) for unfamiliar menus.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+      <span class="eyebrow">B2B Enablement &amp; Everyday Access</span>
+      <h2>Built for software companies and people learning new tools</h2>
+      <p class="lead">Works alongside existing web and desktop software immediately — zero SDK integration required.</p>
 
-  <section id="how-it-works" class="section section-muted">
-    <div class="container">
-      <span class="eyebrow">Execution Loop</span>
-      <h2>How a coaching session runs</h2>
-      <p class="lead">Explicit screen sharing, deterministic session state transitions, and one grounded instruction at a time.</p>
-      <ol class="steps-list">
-        <li class="step-item"><div class="step-num">01 / CONSENT</div><h3>Start session</h3><p>Create a session via <code>POST /api/v1/sessions</code> with explicit <code>consent_version</code> and browser capture approval.</p></li>
-        <li class="step-item"><div class="step-num">02 / VOICE INPUT</div><h3>Speak or dictate</h3><p>Use Wispr Flow burst dictation, Web Speech API across 14 Indian locales, or editable text input.</p></li>
-        <li class="step-item"><div class="step-num">03 / GROUNDING</div><h3>Highlight control</h3><p>Vision or local Tesseract OCR locates the visible target and draws a highlight on the mirrored preview.</p></li>
-        <li class="step-item"><div class="step-num">04 / RECOVERY</div><h3>Catch mistakes</h3><p>User performs the click themselves. Off-track clicks or wrong fields trigger immediate recovery prompts.</p></li>
-      </ol>
-    </div>
-  </section>
+      <div class="bento">
+        <div class="bento-card span-7">
+          <span class="eyebrow" style="margin-bottom:0.5rem;">Real Application · Screen Studio</span>
+          <h3>Side-by-side coaching without taking over</h3>
+          <p style="margin:0;color:var(--ink-muted);">Users keep their eyes on the real tool and their hands on the mouse. Every instruction appears as speech and readable text.</p>
+          <div class="screenshot-wrap">
+            <img src="./assets/studio-desktop.png" alt="Solly Screen Studio running locally on localhost:3000" width="1280" height="800" />
+          </div>
+        </div>
 
-  <section id="architecture" class="section">
-    <div class="container">
-      <span class="eyebrow">Developer Architecture</span>
-      <h2>Local-first Node.js 22 runtime with BYOK AI routing</h2>
-      <p class="lead">Zero external runtime dependencies in <code>server.mjs</code>. Practice workshops and local OCR run completely offline inside Docker.</p>
-      <div class="arch-split">
-        <div class="diagram-box">${ARCH_SVG}</div>
-        <div>
-          ${codeBlock('GET /api/v1/status', `curl -s http://127.0.0.1:3000/api/v1/status\n\n{\n  "visionConfigured": false,\n  "coachConfigured": false,\n  "localLabels": true,\n  "groqConfigured": false\n}`)}
-          ${codeBlock('POST /api/v1/sessions', `curl -X POST http://127.0.0.1:3000/api/v1/sessions \\\n  -H "Content-Type: application/json" \\\n  -d '{"mode":"live","locale":"ta-IN","consent_version":"v1"}'`)}
-          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.5rem;">
-            <a class="btn btn-dark btn-sm" href="./docs/architecture/">Architecture Docs</a>
-            <a class="btn btn-secondary btn-sm" href="./docs/api/">Full REST API</a>
-            <a class="btn btn-secondary btn-sm" href="./docs/docker/">Docker Guide</a>
+        <div class="bento-card span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.5rem;">B2B Product Teams</span>
+            <h3>Cut day-one drop-off &amp; repetitive tickets</h3>
+            <p style="margin:0;color:var(--ink-muted);">Businesses selling CRMs, design tools, and SaaS dashboards use Solly to guide regional-language users through real workflows — grounded in your tutorial transcripts.</p>
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.5rem;">Multilingual + Wispr Flow</span>
+            <h3>14 Indian languages + code-mixing</h3>
+            <div class="chip-row">
+              <span class="chip hi">Wispr Flow</span>
+              <span class="chip hi">Tanglish</span>
+              <span class="chip hi">Hinglish</span>
+              <span class="chip">Tamil</span>
+              <span class="chip">Hindi</span>
+              <span class="chip">Kannada</span>
+              <span class="chip">Telugu</span>
+              <span class="chip">Malayalam</span>
+              <span class="chip">Marathi</span>
+              <span class="chip">Bengali</span>
+              <span class="chip">English</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="features" class="section section-muted">
+  <section id="architecture" class="section section-alt">
+    <div class="container">
+      <span class="eyebrow">Developer Architecture</span>
+      <h2>Local-first Node.js 22 runtime with BYOK AI routing</h2>
+      <p class="lead">Zero external runtime dependencies in <code>server.mjs</code>. Practice workshops and local Tesseract OCR run completely offline inside Docker.</p>
+      <div class="arch-split">
+        <div class="diagram-box">${ARCH_SVG}</div>
+        <div>
+          ${codeBlock('GET /api/v1/status', `curl -s http://127.0.0.1:3000/api/v1/status\n\n{\n  "visionConfigured": false,\n  "coachConfigured": false,\n  "localLabels": true,\n  "groqConfigured": false\n}`)}
+          ${codeBlock('POST /api/v1/sessions', `curl -X POST http://127.0.0.1:3000/api/v1/sessions \\\n  -H "Content-Type: application/json" \\\n  -d '{"mode":"live","locale":"ta-IN","consent_version":"v1"}'`)}
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.5rem;">
+            <a class="btn btn-primary btn-sm" href="./docs/docker/">Docker Guide</a>
+            <a class="btn btn-secondary btn-sm" href="./docs/architecture/">Architecture</a>
+            <a class="btn btn-secondary btn-sm" href="./docs/api/">Full REST API</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
     <div class="container">
       <span class="eyebrow">Capability Matrix</span>
       <h2>Verified implementation status</h2>
@@ -435,7 +449,7 @@ function homePage() {
     </div>
   </section>
 
-  <section id="privacy-summary" class="section section-dark">
+  <section id="privacy-summary" class="section section-alt">
     <div class="container">
       <span class="eyebrow">Security &amp; Privacy Boundaries</span>
       <h2>Transparent about every frame and key</h2>
@@ -454,7 +468,7 @@ function homePage() {
           <p>Cloud vision sends shared frames to your chosen provider. Use Practice mode or local Docker Tesseract OCR for zero cloud transmission.</p>
         </div>
       </div>
-      <p style="margin-top:1.5rem;"><a href="./privacy/" style="color:var(--accent-lime);font-weight:600;">Read full Privacy &amp; Security documentation →</a></p>
+      <p style="margin-top:1.5rem;"><a href="./privacy/" style="font-weight:600;">Read full Privacy &amp; Security documentation →</a></p>
     </div>
   </section>`;
 
@@ -915,8 +929,10 @@ async function main() {
   await copyAsset(path.join(__dirname, 'src', 'assets', 'studio-desktop.png'), 'studio-desktop.png');
   await copyAsset(path.join(__dirname, 'src', 'assets', 'demo-poster.jpg'), 'demo-poster.jpg');
   await copyAsset(path.join(__dirname, 'src', 'assets', 'launch-poster.jpg'), 'launch-poster.jpg');
+  await copyAsset(path.join(__dirname, 'src', 'assets', 'wispr-poster.jpg'), 'wispr-poster.jpg');
   await copyAsset(path.join(REPO_ROOT, 'submission', 'Solly-Demo.mp4'), 'Solly-Demo.mp4');
   await copyAsset(path.join(REPO_ROOT, 'submission', 'Launch', 'Solly-Launch-Explainer-Ultimate.mp4'), 'Solly-Launch-Explainer-Ultimate.mp4');
+  await copyAsset(path.join(REPO_ROOT, 'submission', 'Solly-WisprFlow-Explainer.mp4'), 'Solly-WisprFlow-Explainer.mp4');
 
   // Generate all pages
   const pages = [
