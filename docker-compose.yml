@@ -1,0 +1,12 @@
+services:
+  solly:
+    build: .
+    ports:
+      - "127.0.0.1:${SOLLY_HOST_PORT:-3000}:3000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SOLLY_VISION_MODEL: ${SOLLY_VISION_MODEL:-gpt-4.1-mini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SOLLY_GEMINI_MODEL: ${SOLLY_GEMINI_MODEL:-gemini-2.5-flash}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      SOLLY_GROQ_MODEL: ${SOLLY_GROQ_MODEL:-qwen/qwen3.8-27b}

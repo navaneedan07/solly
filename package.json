@@ -1,0 +1,12 @@
+{
+  "name": "solly",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Universal voice-first, screen-aware AI coach for any software tool",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

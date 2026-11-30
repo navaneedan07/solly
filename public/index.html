@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>Solly · Universal voice coach for any software</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/practice.css">
+  <link rel="stylesheet" href="/live.css">
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topinner">
+      <div class="brand"><img src="/mark.svg" alt="" width="38" height="38">Solly</div>
+      <span class="topdivider"></span><span class="workspace-name">Workspace</span>
+      <div class="toptools">
+        <span class="watching-pill" id="watching-pill" hidden role="status"><span class="watching-dot" aria-hidden="true"></span><span id="watching-text">Solly is watching</span></span>
+        <button id="stop" class="stop-session" hidden>Stop session</button><label class="selectwrap"><span data-icon="globe"></span><span class="sr">Coaching language</span>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="ta">தமிழ் · Tamil</option>
+            <option value="tanglish">Tanglish</option>
+            <option value="hi">हिन्दी · Hindi</option>
+            <option value="hinglish">Hinglish</option>
+            <option value="kn">ಕನ್ನಡ · Kannada</option>
+            <option value="ml">മലയാളം · Malayalam</option>
+            <option value="te">తెలుగు · Telugu</option>
+            <option value="mr">मराठी · Marathi</option>
+            <option value="bn">বাংলা · Bengali</option>
+            <option value="gu">ગુજરાતી · Gujarati</option>
+            <option value="pa">ਪੰਜਾਬੀ · Punjabi</option>
+            <option value="or">ଓଡ଼ିଆ · Odia</option>
+            <option value="ur">اردو · Urdu</option>
+            <option value="auto">Auto (All Indic)</option>
+          </select>
+        </label>
+        <button class="helpbutton" id="help" aria-label="Workspace help" title="Workspace help"><span data-icon="help"></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="titleline">
+      <div><h1>Screen studio</h1><p class="intro">Point to a control, ask a question, and follow along.</p></div>
+      <div class="modes" aria-label="Session mode" role="group">
+        <button id="practice-mode" aria-pressed="true"><span data-icon="layers"></span>Practice</button>
+        <button id="live-mode" aria-pressed="false"><span data-icon="screen"></span>Live screen</button>
+      </div>
+    </div>
+    <div class="workflow-bar" role="group" aria-label="Choose software workflow">
+      <button type="button" class="wf-tab" data-wf="canva" aria-pressed="true">Design · Canva</button>
+      <button type="button" class="wf-tab" data-wf="crm" aria-pressed="false">CRM · Salesforce / Zoho</button>
+      <button type="button" class="wf-tab" data-wf="video" aria-pressed="false">Video · DaVinci / Premiere</button>
+      <button type="button" class="wf-tab" data-wf="any" aria-pressed="false">Any Software · Live</button>
+      <button type="button" class="wf-tab wf-creative" id="creative-toggle" aria-pressed="false" title="Unlock all tools freely without predefined steps">✦ Creative Freeform: OFF</button>
+    </div>
+    <div class="workgrid">
+      <section class="board card" aria-labelledby="board-title">
+        <div class="cardhead"><div class="headingwrap"><span class="iconbox" data-icon="layout"></span><h2 id="board-title">Practice canvas</h2></div>
+        <span class="status" id="surface-status">Local practice</span></div>
+        <div id="stage"></div>
+        <div class="boardfoot"><span data-icon="pointer"></span><span id="surface-note">An interactive recreation of the Canva poster workflow.</span></div>
+      </section>
+      <aside class="coach card" aria-labelledby="coach-title">
+        <div class="cardhead"><div class="headingwrap"><span class="coachmark"><img src="/mark.svg" alt="" width="32" height="32"></span><h2 id="coach-title">Your coach</h2></div>
+          <div class="coachhead-right"><button type="button" class="popout-btn" id="popout-hud" title="Pop out an always-on-top floating coach over your working app">Float coach</button><span class="wispr-badge" id="wispr-badge" title="Click the command box, then use your Wispr Flow hotkey">Dictation ready</span>
+          <button id="sound" class="iconbutton" aria-label="Mute coach" aria-pressed="false" title="Mute coach"><span data-icon="volume"></span></button></div>
+        </div>
+        <div class="coachbody">
+          <div class="voicebox">
+            <div class="voiceheader"><span class="voiceid">SOLLY</span><span class="wave" aria-hidden="true"></span></div>
+            <p id="message" role="status" aria-live="polite">Ready to make your poster?</p>
+            <button id="repeat" class="textbutton" hidden><span data-icon="repeat"></span>Repeat instruction</button>
+            <button id="show-hint" class="textbutton" hidden>Show me where</button>
+          </div>
+          <p class="note" id="preflight">Start practice to hear one instruction at a time. You control the canvas.</p>
+          <button class="primary" id="start"><span data-icon="play"></span><span id="start-label">Start practice</span></button>
+          <button id="ask-only" class="secondary">Ask about software</button>
+          <div id="session-tools" hidden>
+            <button id="quick-goal" class="chip" hidden>Make a Diwali sale poster</button>
+            <div id="confirm" hidden><button id="confirm-yes" class="small-primary">Yes, use it</button><button id="confirm-no" class="secondary">Change text</button></div>
+            <button class="primary" id="mic"><span data-icon="mic"></span><span id="mic-label">Speak hands-free (Alt+V)</span></button>
+            <form id="reply"><label for="say" class="sr">Wispr Flow dictation or typed message</label><input id="say" autocomplete="off" maxlength="180" placeholder="Ask Solly a question…"><button id="send" aria-label="Send reply" title="Send reply"><span data-icon="send"></span></button></form>
+            <details class="voice-options"><summary>Voice input settings</summary>            <div class="input-modes" role="group" aria-label="Voice input mode">
+              <button type="button" id="mode-wispr" class="imode" aria-pressed="true">Wispr Flow</button>
+              <button type="button" id="mode-mic" class="imode" aria-pressed="false">Solly Mic</button>
+              <label class="autosend-opt"><input type="checkbox" id="auto-send" checked> Auto-send</label>
+            </div>
+            <p class="wispr-hint" id="wispr-hint"><strong>Dictation mode</strong> (native mic off): click the box above and press your Flow hotkey.</p>
+</details>
+            <p class="feedback" id="speech-feedback" aria-live="polite"></p>
+            <details id="ai-brain"><summary id="ai-brain-summary">Groq key and software guides</summary>
+              <div class="brain-box">
+                <input id="coach-key" type="password" autocomplete="off" spellcheck="false" placeholder="Optional Groq API key (gsk_…)">
+                <label>Software tutorials <select id="yt-presets"><option value="">Choose a lesson or paste a link</option></select></label>
+                <div class="yt-row"><input id="yt-url" type="url" autocomplete="off" placeholder="Paste any YouTube tutorial URL to ground Solly…"><button type="button" id="yt-learn" class="small-primary">Learn</button></div>
+                <textarea id="yt-transcript" rows="2" maxlength="100000" placeholder="Optional: paste authorized tutorial transcript/notes for deeper grounding…"></textarea>
+                <p class="brain-note"><span id="library-count"></span> <button type="button" id="clear-lessons" hidden>Clear imports</button></p><p class="brain-note" id="yt-status">Built-in playbooks cover Miro, Canva, Figma, DaVinci, Premiere, Photoshop, Excel, CRM, Tally, Blender, VS Code & Slides.</p>
+              </div>
+            </details>
+            <details id="history"><summary>Session transcript</summary><ol id="lines"></ol></details>
+          </div>
+          <a id="lesson-source" hidden target="_blank" rel="noreferrer"></a><div class="coachfoot"><span class="indicator" id="indicator"></span><span id="session-state">Session idle</span>
+            </div>
+        </div>
+      </aside>
+      <section class="checklist card" aria-labelledby="steps-title">
+        <div class="listhead"><div class="headingwrap"><span data-icon="list"></span><h2 id="steps-title">Step checklist</h2></div><span id="progress">0 of 5 complete</span></div>
+        <ol id="milestones"></ol>
+      </section>
+    </div>
+  </main>
+  <dialog id="guide"><div class="dialoghead"><h2>Workspace help</h2><button class="iconbutton" id="close-help" aria-label="Close help">✕</button></div>
+    <p><strong>Solly coaches you through any complex software</strong> — design tools, CRMs, video editors, accounting apps, or any web/desktop interface — one spoken step at a time, in Tamil, Hindi, English, or mixed speech.</p>
+    <p><strong>Practice</strong> runs locally with zero API keys. Switch between Design (Canva), CRM (Salesforce / Zoho), and Video Editing (DaVinci / Premiere) workshops to try voice coaching, wrong-click catching, read-back confirmation, and visual hints.</p>
+    <p><strong>Live screen</strong> mirrors any app tab or window you share. Keep your software and Solly side by side, state any goal, and follow the highlight in Solly’s mirror. Choose Groq vision for open-ended goals or Find a label for local English text matching.</p>
+    <p><strong>Privacy:</strong> Solly only watches during an active session, pauses when sensitive content is recognized, never clicks or types for you, and stores no screenshots or audio.</p>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body></html>
