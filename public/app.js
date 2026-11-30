@@ -481,6 +481,7 @@ async function start() {
       onMessage: (text, code) => {
         if (token !== version) return;
         if (code === 'customGuide') { liveProgress = Math.min(4, Math.max(3, liveProgress + 1)); checklist(); }
+        if (code === 'ref-step-advance') { liveProgress = Math.min(4, Math.max(3, liveProgress + 1)); checklist(); }
         tell(localLive(text, code), running);
       },
       onStatus: () => { }, onEnd: () => { if (token === version) stop() },
@@ -488,6 +489,9 @@ async function start() {
       getExternalKey: () => $('coach-key')?.value?.trim() || '',
     });
     surface.setLanguage?.(lang());
+    // Apply reference plan if one exists
+    const refPlan = typeof window.__sollyReferencePlan === 'function' ? window.__sollyReferencePlan() : null;
+    if (refPlan) surface.setReferencePlan?.(refPlan);
     const ok = await surface.start();
     if (token !== version) return;
     if (!ok) { starting = false; session = null; controls(); return }
