@@ -299,8 +299,8 @@ function homePage() {
           data-src="./assets/Solly-WisprFlow-Explainer.mp4"
           data-poster="./assets/wispr-poster.jpg"
           data-chapters="true"
-          data-note="3D motion-graphics product explainer (1m 11s, 1920×1080): User dictating with Wispr Flow + Solly speaking back live + sidechain BGM.">
-          Wispr Flow + Solly (1:11)
+          data-note="Creative 3D + Canvas motion-graphics launch film (0m 51s, 1920×1080): Kinetic typography, Wispr Flow voice portal, Solly speaking back live, 3D app carousel &amp; 120 BPM sidechain BGM.">
+          Wispr Flow + Solly (0:51)
         </button>
         <button type="button" class="demo-tab" role="tab" aria-selected="false"
           data-src="./assets/Solly-Launch-Explainer-Ultimate.mp4"
@@ -338,25 +338,25 @@ function homePage() {
                 <span class="chapter-desc">Voice-first, screen-aware software coaching without English barriers.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="8">
-              <span class="chapter-time">0:08</span>
+            <button type="button" class="chapter-btn" data-time="10">
+              <span class="chapter-time">0:10</span>
               <span>
                 <span class="chapter-title">User Speaks via Wispr Flow</span>
-                <span class="chapter-desc">Live dictation bar streams the user’s Canva Diwali poster goal.</span>
+                <span class="chapter-desc">Glowing Wispr Flow voice portal streams the user’s Canva Diwali poster goal.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="15">
-              <span class="chapter-time">0:15</span>
+            <button type="button" class="chapter-btn" data-time="17">
+              <span class="chapter-time">0:17</span>
               <span>
                 <span class="chapter-title">Solly Speaks Back &amp; Catches Mistake</span>
-                <span class="chapter-desc">Highlights Text, catches accidental Elements click, and guides back.</span>
+                <span class="chapter-desc">3D camera swoop highlights Text, glitches on Elements click, and guides back.</span>
               </span>
             </button>
-            <button type="button" class="chapter-btn" data-time="31">
-              <span class="chapter-time">0:31</span>
+            <button type="button" class="chapter-btn" data-time="34">
+              <span class="chapter-time">0:34</span>
               <span>
-                <span class="chapter-title">Read-Back Confirmation &amp; B2B Scale</span>
-                <span class="chapter-desc">Confirms spoken offer text, exports PNG, and scales across 14 languages.</span>
+                <span class="chapter-title">3D Multi-App Carousel &amp; Outro</span>
+                <span class="chapter-desc">Canva → CRM → DaVinci across 14 Indian languages, one Docker command.</span>
               </span>
             </button>
           </div>
